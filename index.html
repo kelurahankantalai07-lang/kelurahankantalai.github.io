@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Kelurahan Kantalai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --secondary: #ff9800;
+            --dark: #1b5e20;
+            --light: #ffffff;
+            --text: #333;
+            --text-light: #666;
+            --white: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Toggle untuk Mobile */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+            display: block;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('back.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Tentang Desa */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Fasilitas */
+        .facilities {
+            background-color: var(--white);
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .facility-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .facility-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Galeri */
+        .gallery {
+            background-color: #f9f9f9;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Kontak */
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-card i {
+            color: var(--secondary);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail i {
+            margin-right: 10px;
+            color: var(--primary);
+            margin-top: 5px;
+            min-width: 20px;
+        }
+
+        .map {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            min-width: 300px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            margin-right: 2rem;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column:last-child {
+            margin-right: 0;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Halaman Lampiran */
+        .attachments {
+            padding: 4rem 0;
+        }
+
+        .attachment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .attachment-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .attachment-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .attachment-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .attachment-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .attachment-item:hover .attachment-img img {
+            transform: scale(1.1);
+        }
+
+        .attachment-info {
+            padding: 1.5rem;
+        }
+
+        .attachment-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .attachment-info p {
+            color: var(--text-light);
+        }
+
+        /* Responsif */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+            
+            nav ul li a {
+                padding: 1rem;
+                display: block;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+                min-height: 60vh;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-column {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .attachment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tree"></i>
+                    <div class="logo-text">
+                        <h1>Kelurahan Kantalai</h1>
+                        <p>Kecamatan Lea-lea, Kota Bau-bau, Prov. Sulawesi Tenggara</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#facilities">Fasilitas</a></li>
+                        <li><a href="#gallery">Galeri</a></li>
+                        <li><a href="#attachments">Lampiran</a></li>
+                        <li><a href="#contact">Lokasi</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Selamat Datang di Kelurahan Kantalai</h2>
+                <p>Tempat yang harmonis dengan masyarakat yang bersatu, maju, dan sejahtera dalam membangun negeri.</p>
+                <a href="#about" class="btn">Jelajahi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Desa -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Kami</h2>
+                <p>Mengenal lebih dekat kreativitas dan keindahan Kelurahan Kantalai</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Tempat dengan Masyarakat yang Harmonis </h3>
+                    <p>Kelurahan Kantalai terletak di Kecamatan Lea-lea, Kota Bau-bau, Provinsi Sulawesi tenggara. Kelurahan ini berdiri sejak tahun 2001 dan telah mengalami banyak perkembangan pesat dalam beberapa dekade terakhir.</p>
+                    <p>Dengan luas wilayah 5,68Km, Kelurahan Kantalai terbagi menjadi dua lingkungan yaitu Wamembe dan Lestari. Mayoritas masyarakat Kelurahan Kantalai beragama Islam dan rata rata berprofesi sebagai petani, nelayan, dan pedagang.</p>
+                    <p>Kelurahan Kantalai terkenal dengan penghasil jambu mete terbesar di kota Bau-bau, selain itu Kelurahan Kantalai juga memiliki sumber daya alam yang berharga yaitu sumber mata air yang terletak di lingkungan Wamembe, yang tidak hanya menjadi sumber kehidupan bagi masyarakat setempat, tetapi berperan penting sebagai penyokong air ke sebagian Kota Baubau melalui PDAM.</p>
+                    <p>kekayaan alam yang melimpah dan budaya yang masih dilestarikan hingga saat ini. Berbagai festival budaya rutin diadakan setiap tahunnya.</p>
+                    <a href="#attachments" class="btn">Lihat Lampiran</a>
+                </div>
+                <div class="about-image">
+                    <img src="foto kebersamaan.jpg" alt="Pemandangan Desa">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section class="facilities" id="facilities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fasilitas yang dimiliki Kelurahan Kantalai</h2>
+                <p>Berbagai fasilitas umum yang tersedia untuk kebutuhan masyarakat</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Pendidikan</h3>
+                    <p>Kelurahan Kantalai memiliki 1 SD, 1 SLB dan 1 SMA yang berkualitas dengan fasilitas lengkap dan memadai.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Kesehatan</h3>
+                    <p>Tersedianya 2 Posyandu yang melayani kesehatan warga secara gratis.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-place-of-worship"></i>
+                    </div>
+                    <h3>Tempat Ibadah</h3>
+                    <p>Kelurahan Kantalai memiliki 3 masjid yang menjadi pusat kegiatan keagamaan dan sosial masyarakat.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3>Olahraga</h3>
+                    <p>Lapangan sepak bola, voli, dan bulu tangkis tersedia untuk aktivitas olahraga masyaraka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri</h2>
+                <p>Momen-momen indah dan kegiatan masyarakat Kelurahan Kantalai</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="gotong royong.jpg" alt="Gotong Royong">
+                    <div class="gallery-overlay">
+                        <h3>Gotong Royong</h3>
+                        <p>Kegiatan membersihkan lingkungan lestari bersama masyarakat</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="budidaya sayuran.jpg" alt="Kegiatan Menanam Bersama">
+                    <div class="gallery-overlay">
+                        <h3>Budidaya sayuran</h3>
+                        <p>Kegiatan berkebun bersama masyarakat dalam program ketahanan pangan</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="festival.jpg" alt="Festival Budaya">
+                    <div class="gallery-overlay">
+                        <h3>Festival Budaya</h3>
+                        <p>tradisi Kande-kandea yang rutin dilaksanakan setiap tahunnya</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="membersihkan masjid.jpg" alt="Kegiatan Gotong Royong Membersihkan Mesjid">
+                    <div class="gallery-overlay">
+                        <h3>Gotong Royong Membersihkan Mesjid</h3>
+                        <p>Masyarakat Lestari gotong royong dalam membersihkan Mesjid</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Daur Ulang.jpg" alt="Kegiatan Mengolah Sampah">
+                    <div class="gallery-overlay">
+                        <h3>Kerajinan Limbah</h3>
+                        <p>Mengolah sampah menjadi sebuah kerajinan yang dapat dimanfaatkan</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="ma'ajelis ta'lim 1.jpg" alt="Kegiatan majelis ta'lim">
+                    <div class="gallery-overlay">
+                        <h3>majelis ta'lim</h3>
+                        <p>Kegiatan mengaji bersama yang rutin di laksanakan pada hari kamis di lingkungan Lestari</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="CKG bersma nakes.jpg" alt="Kegiatan cek golongandarah dan kesehatan gratis">
+                    <div class="gallery-overlay">
+                        <h3>Cek kesehatn Gratis dan Golongan Darah</h3>
+                        <p>Kegiatan cek kesehatn gratis dan golongan darah yang diselenggarakan oleh puskesmas Lowu-lowu da mahasiswa KKN</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="lomba islami.jpg" alt="Lomba islami">
+                    <div class="gallery-overlay">
+                        <h3>Lomba Islami</h3>
+                        <p>Lomba islami yang diadakan depan posko mahasiswa KKN kelurahan Kantalai, terdiri dari beberapa lomba yaitu hafalan ayat-ayat pendek, sholawat, dan adzan</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="lomba kebersihan.jpg" alt="lomba kebersihan">
+                    <div class="gallery-overlay">
+                        <h3>Lomba kebersihan</h3>
+                        <p>Kegiatan lomba kebersihan lingkungan di Kantalai yang dihadiri oleh Dinas Lingkungan Hidup sebagai supervisi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lampiran -->
+    <section class="attachments" id="attachments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lampiran</h2>
+                <p>Kumpulan foto dan penjelasan fasilitas di Kelurahan Kantalai</p>
+            </div>
+            <div class="attachment-grid">
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="1 img.jpeg" alt="Gotong Royong">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Kantor Kelurahan</h3>
+                        <p>Kantor kelurahan Kantalai yang terletak di antara lingkungan Wamembe dan Lestari. Kantor kelurahan ini menjadi tempat pusat informasi, pelayanan masyarakat, tempat koordinasi pemerintah, dan pemberdayaan masyaraka </p>
+                    </div>
+                </div>
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="sawah.jpeg" alt="Pemandangan Sawah">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Persawahan</h3>
+                        <p>Hamparan sawah hijau yang menjadi sumber penghidupan utama masyarakat. Sistem irigasi yang baik membuat pertanian di Kelurahan Kantalai ini sangat produktif. Hasil panen tidak hanya untuk konsumsi lokal tetapi juga didistribusikan sebagai salah satu sumber penghasilan.</p>
+                    </div>
+                </div>
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="kebun.jpeg" alt="(kedai) Kebun Dapur Ibu">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Perkebunan</h3>
+                        <p>Perkebunan dengan berbagai macam tanaman yang menjadi pangan untuk kebutuhan sehari-hari masyarakat seperti sayuran kangkung, bayam, cabai, terong, seledri, daun bawang, tomat ada pula seperti buah-buahan diantaranya jambu mete, jambu air, kelapa, mangga, dan masih banyak lagi  .</p>
+                    </div>
+                </div>
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="posyandu.jpeg" alt="Posyandu ">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Posyandu</h3>
+                        <p>Salah satu posyandu terbaik di kelurahan yang terletak di Lingkungan Lestari. Posyandu ini rutin melayani pemeriksaan kesehatan ibu dan anak, juga dilengkapi dengan tenaga medis terlatih dan peralatan kesehatan dasar. Program imunisasi dan konsultasi gizi tersedia secara gratis.</p>
+                    </div>
+                </div>
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="lapangan.jpeg" alt="Lapangan Olahraga">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Lapangan Olahraga</h3>
+                        <p>Lapangan olahraga yang terletak tak jauh dari Lingkungan Lestari dengan tanah yang rata dan sedikit rumput alami yang cukup lembut dan nyaman, digunakan untuk berbagai kegiatan olahraga seperti sepak bola, voli, dan bulu tangkis. Juga menjadi tempat penyelenggaraan event-event besar seperti perayaan hari kemerdekaan.</p>
+                    </div>
+                </div>
+                <div class="attachment-item">
+                    <div class="attachment-img">
+                        <img src="masjid.jpeg" alt="Pasar Desa">
+                    </div>
+                    <div class="attachment-info">
+                        <h3>Masjid</h3>
+                        <p>Salah satu masjid yang dimiliki oleh Kelurahan Kantalai terletak di Lingkungan Wamembe. Masjid tersebut menjadi tempat ibadah umat Muslim yang berada di Kelurahan Kantalai khususnya masyaraka Wamembe </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lokasi</h2>
+                <p>Lokasi kami untuk informasi lebih lanjut tentang lingkungan Kelurahan Kantalai</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Alamat Kantor Kelurahan</h3>
+                        <div class="contact-detail">
+                            <i class="fas fa-location-dot"></i>
+                            <p>Jl. Padat Karya, Kel. Kantalai, Kec. Lea-lea, Kota Bau-bau, Provinsi Sulawesi Tenggara</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <h3><i class="fas fa-clock"></i> Jam Operasional</h3>
+                        <div class="contact-detail">
+                            <i class="fas fa-calendar-day"></i>
+                            <p>Senin - Jumat: 08.00 - 16.00 WITA</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-calendar-day"></i>
+                            <p>Sabtu: 08.00 - 14.00 WITA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63555.46217608798!2d122.57832236874245!3d-5.3839505573021516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2da38a6a9be69fb1%3A0x1f35d67cb615823b!2sKantalai%2C%20Kec.%20Lea-Lea%2C%20Kota%20Bau-Bau%2C%20Sulawesi%20Tenggara!5e0!3m2!1sid!2sid!4v1760581571280!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kelurahan Kantalai</h3>
+                    <p>Tempat yang harmonis dengan masyarakat yang bersatu, maju, dan sejahtera dalam membangun negeri.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#facilities">Fasilitas</a></li>
+                        <li><a href="#gallery">Galeri</a></li>
+                        <li><a href="#attachments">Lampiran</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Kelurahan Kantalai. Dibuat oleh M. KIRVY REFILO
